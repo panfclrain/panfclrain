@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>口令识别</title>
+</head>
+<body>
+  <h2>正在识别口令...</h2>
+
+<script>
+async function readClipboard() {
+  try {
+    const text = await navigator.clipboard.readText();
+    
+    // 匹配 SSC#xxxx#
+    const match = text.match(/SSC#(.*?)#/);
+
+    if (match) {
+      const code = match[1];
+      console.log("识别到口令:", code);
+
+      // 这里写你的跳转规则
+      if (code === "A8kD92") {
+        window.location.href = "https://你的链接1.com";
+      } else if (code === "B7Xk21") {
+        window.location.href = "https://你的链接2.com";
+      } else {
+        document.body.innerHTML = "口令无效";
+      }
+
+    } else {
+      document.body.innerHTML = "未检测到口令";
+    }
+
+  } catch (err) {
+    document.body.innerHTML = "请允许读取剪贴板权限";
+  }
+}
+
+readClipboard();
+</script>
+
+</body>
+</html>
